@@ -369,7 +369,7 @@ footer{border-top:1px solid var(--border);margin-top:10px;padding:30px 0 40px;co
   <section id="guide" aria-labelledby="guideTitle">
     <div class="sec-head">
       <h2 id="guideTitle">Muse code guide</h2>
-      <p>Code lene se pehle ye teen baatein samajh lo — zyadatar log yahin galti karte hain.</p>
+      <p>Code lene se pehle ye chaar baatein samajh lo — zyadatar log yahin galti karte hain.</p>
     </div>
     <div class="guide">
       <article>
@@ -386,6 +386,11 @@ footer{border-top:1px solid var(--border);margin-top:10px;padding:30px 0 40px;co
         <span class="g-tag">1B tokens</span>
         <h3>1 billion tokens ka matlab kya hai?</h3>
         <p>Tokens Muse ke kaam ki unit hain — padhna, search karna, browser chalana, kuch banana. 1 billion tokens kaafi hafton ke normal use ke barabar pad sakte hain. Tokens transfer ya cash me nahi badle ja sakte, aur terms aapke Muse screen par hi final hain.</p>
+      </article>
+      <article>
+        <span class="g-tag">Apna code share karo</span>
+        <h3>Apna code dalne se pehle ye check karo</h3>
+        <p>Sirf apna code dalo — wahi jo Muse app ke Invite (gift) button par dikhta hai. Submit karne se pehle check karo ki code 6 characters ka hai, letters aur numbers ke saath. Note me likho ki code kab ka hai, taaki purana ya full code log aasani se pehchan saken. Kisi aur site se code copy karke mat dalo.</p>
       </article>
     </div>
   </section>
@@ -420,6 +425,10 @@ footer{border-top:1px solid var(--border);margin-top:10px;padding:30px 0 40px;co
       <details>
         <summary>48 hours nikal gaye, ab kya karun?</summary>
         <p>Us account par redeem ka option wapas nahi aata, aur baad me koi code apply nahi hota. Isliye naya account banate hi pehle code redeem karna sabse zaroori step hai.</p>
+      </details>
+      <details>
+        <summary>Code redeem karne ke baad tokens kab dikhte hain?</summary>
+        <p>Tokens tabhi judte hain jab Muse redemption accept kar le. Accept hone ke baad tokens <strong>Settings → Usage</strong> me dikhte hain, aur dikhne me thoda time lag sakta hai. Turant na dikhe to Muse app band karke dobara kholo. Muse screen par dikh rahi terms hi final hain.</p>
       </details>
     </div>
   </section>
@@ -536,9 +545,8 @@ footer{border-top:1px solid var(--border);margin-top:10px;padding:30px 0 40px;co
   function render(){
     var list = filtered();
     document.getElementById("statTotal").textContent = codes.length;
-    document.getElementById("newestLine").innerHTML = codes.length===0
-      ? 'Aaj pehla code share karo: <strong>'+fmtDate(todayISO())+'</strong>'
-      : 'Newest codes: <strong>'+fmtDate(codes[0].dateISO)+'</strong>';
+    var todayLabel = document.getElementById("todayLabel");
+    if(todayLabel) todayLabel.textContent = fmtDate(todayISO());
     document.getElementById("statToday").textContent =
       codes.filter(function(c){ return c.dateISO===todayISO(); }).length;
 
